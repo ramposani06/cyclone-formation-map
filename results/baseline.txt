@@ -1,0 +1,4 @@
+Formations 1980-2022: 3729. Squares used: 682.
+Baseline on 2016-2022 (Brier: lower is better).
+48 hours: formation in 0.08% of square-days | Brier 0.00075 (same chance everywhere 0.00075) | AUC 0.915 | top 10% of squares-days hold 74% of formations
+5 days: formation in 0.19% of square-days | Brier 0.00185 (same chance everywhere 0.00188) | AUC 0.916 | top 10% of squares-days hold 73% of formations

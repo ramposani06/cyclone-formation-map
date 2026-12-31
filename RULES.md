@@ -39,3 +39,7 @@ Research only, on past storms. Not an official forecast or warning.
 - Added inputs: vort850_max, vort850_mean, mslp_min, q600_mean, div200_mean at those four places (20 inputs). Everything else is as in model 1, including how the number of trees is chosen. Train 1980-2015.
 - Pass: on 2016-2022 the Brier score is lower than model 1's at both 48 hours and 5 days, 95% range excluding zero, whole months resampled. These years have been used before, so a pass would still need the daily forecasts to confirm it.
 - 2023-2025 are not scored in this test. model1.joblib and the live map are not changed.
+
+## New-measurements test (model 3), written before the download
+- Added inputs: 700 hPa spin (mean, max), 850 hPa convergence (mean, max), total water vapour, 500 hPa height (src/get_more.py). Everything else as in model 1. Train 1980-2015.
+- Pass: on 2016-2022 the Brier score is lower than model 1's at both 48 hours and 5 days, 95% range excluding zero, whole months resampled. These years have been used before. 2023-2025 are downloaded only if it passes.

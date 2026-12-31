@@ -1,0 +1,33 @@
+Live weather check of model 1, 2024-04-01 to 2025-12-31 (21 months). Brier: lower is better. Range: 95%, whole months resampled.
+
+48 hours: formations in 350 square-days | baseline Brier 0.000797
+  ERA5  model Brier 0.000765 (+4.0% better), difference -0.000032 (-0.000044 to -0.000020)
+  live  model Brier 0.000770 (+3.4% better), difference -0.000027 (-0.000038 to -0.000017)
+  live minus ERA5 model: +0.000005 (-0.000002 to +0.000011)
+   baseline AUC 0.908 | formations inside the highest 1% / 5% / 10% of square-days: 19% / 54% / 76%
+   ERA5     AUC 0.970 | formations inside the highest 1% / 5% / 10% of square-days: 59% / 86% / 93%
+   live     AUC 0.969 | formations inside the highest 1% / 5% / 10% of square-days: 60% / 85% / 92%
+   live model says -> really happened: 0.02% -> 0.01% (404054); 0.27% -> 0.41% (28800); 2.08% -> 3.86% (2878); 8.90% -> 10.43% (690); 26.50% -> 17.24% (58)
+
+5 days: formations in 876 square-days | baseline Brier 0.001976
+  ERA5  model Brier 0.001932 (+2.2% better), difference -0.000044 (-0.000066 to -0.000021)
+  live  model Brier 0.001956 (+1.0% better), difference -0.000020 (-0.000040 to -0.000001)
+  live minus ERA5 model: +0.000024 (+0.000004 to +0.000045)
+   baseline AUC 0.909 | formations inside the highest 1% / 5% / 10% of square-days: 19% / 54% / 77%
+   ERA5     AUC 0.954 | formations inside the highest 1% / 5% / 10% of square-days: 36% / 70% / 87%
+   live     AUC 0.943 | formations inside the highest 1% / 5% / 10% of square-days: 28% / 60% / 83%
+   live model says -> really happened: 0.01% -> 0.02% (371694); 0.30% -> 0.77% (53590); 2.06% -> 2.50% (9574); 8.51% -> 8.11% (1492); 27.22% -> 16.15% (130)
+
+Rule (live weather beats the baseline at both 48 hours and 5 days): PASSED
+
+Extra, added after seeing the result (no rule): split by whether the live archive had humidity
+2024-04-01 to 2025-01-14, humidity missing:
+  48 hours ERA5  +4.8% better than baseline (-0.000058 to -0.000017)
+  48 hours live  +3.2% better than baseline (-0.000042 to -0.000012)
+  5 days ERA5  +2.3% better than baseline (-0.000078 to -0.000008)
+  5 days live  -0.5% better than baseline (+0.000002 to +0.000018)
+2025-01-15 to 2025-12-31, all 12 values:
+  48 hours ERA5  +3.3% better than baseline (-0.000040 to -0.000015)
+  48 hours live  +3.5% better than baseline (-0.000045 to -0.000015)
+  5 days ERA5  +2.2% better than baseline (-0.000072 to -0.000018)
+  5 days live  +2.2% better than baseline (-0.000073 to -0.000016)

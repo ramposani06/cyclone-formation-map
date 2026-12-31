@@ -33,6 +33,9 @@ Estimates the chance that a new tropical cyclone forms in each 5 x 5 degree ocea
 ## Daily forecasts
 A GitHub job runs the live map once a day and saves the result in [forecasts/](forecasts/). Research only, not a warning. They have not been scored yet.
 
+## Calibration test
+Correcting the chances (isotonic regression learned on 1980-2015) did **not** pass its rule: on 2016-2025 the Brier gain was too small to be sure ([results/calibration.txt](results/calibration.txt)). The live map still shows the raw chances.
+
 ## Data
 - Storm records: NOAA IBTrACS (`data/storms_1980_2022.csv.gz`).
 - Weather: ERA5 from WeatherBench 2 at 1.5 degrees.

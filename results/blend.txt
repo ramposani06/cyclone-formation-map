@@ -1,0 +1,27 @@
+Blend (half model 1, half neural network) against model 1. Range: blend minus model 1, 95%, whole months resampled.
+
+2023-2025, ERA5 weather (rule, seed 0)
+48 hours seed 0: model 1 0.000683 (+4.1% vs usual), blend 0.000673 (+5.6%), difference -0.0000105 (-0.0000140 to -0.0000071)
+   model 1: chances of 20% or more: says 25.9%, happened 23.4% (145)
+   blend  : chances of 20% or more: says 25.2%, happened 31.6% (133)
+48 hours seed 1: model 1 0.000683 (+4.1% vs usual), blend 0.000673 (+5.6%), difference -0.0000106 (-0.0000139 to -0.0000074)
+48 hours seed 2: model 1 0.000683 (+4.1% vs usual), blend 0.000672 (+5.7%), difference -0.0000109 (-0.0000148 to -0.0000072)
+5 days seed 0: model 1 0.001720 (+2.5% vs usual), blend 0.001707 (+3.2%), difference -0.0000131 (-0.0000184 to -0.0000078)
+   model 1: chances of 20% or more: says 27.2%, happened 20.9% (335)
+   blend  : chances of 20% or more: says 25.3%, happened 27.9% (219)
+5 days seed 1: model 1 0.001720 (+2.5% vs usual), blend 0.001707 (+3.2%), difference -0.0000128 (-0.0000188 to -0.0000069)
+5 days seed 2: model 1 0.001720 (+2.5% vs usual), blend 0.001706 (+3.2%), difference -0.0000133 (-0.0000191 to -0.0000078)
+
+2025-01-15 to 2025-12-31, live-type weather (no rule)
+48 hours seed 0: model 1 0.000810 (+3.5% vs usual), blend 0.000797 (+4.9%), difference -0.0000125 (-0.0000158 to -0.0000089)
+   model 1: chances of 20% or more: says 26.6%, happened 17.5% (57)
+   blend  : chances of 20% or more: says 24.6%, happened 24.6% (65)
+48 hours seed 1: model 1 0.000810 (+3.5% vs usual), blend 0.000796 (+5.1%), difference -0.0000139 (-0.0000184 to -0.0000095)
+48 hours seed 2: model 1 0.000810 (+3.5% vs usual), blend 0.000797 (+5.0%), difference -0.0000126 (-0.0000168 to -0.0000083)
+5 days seed 0: model 1 0.002029 (+2.2% vs usual), blend 0.002015 (+2.8%), difference -0.0000137 (-0.0000244 to -0.0000046)
+   model 1: chances of 20% or more: says 27.2%, happened 16.2% (130)
+   blend  : chances of 20% or more: says 25.1%, happened 24.7% (85)
+5 days seed 1: model 1 0.002029 (+2.2% vs usual), blend 0.002012 (+3.0%), difference -0.0000169 (-0.0000299 to -0.0000063)
+5 days seed 2: model 1 0.002029 (+2.2% vs usual), blend 0.002011 (+3.0%), difference -0.0000175 (-0.0000294 to -0.0000074)
+
+Rule: PASSED

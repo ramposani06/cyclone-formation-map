@@ -15,3 +15,9 @@ Research only, on past storms. Not an official forecast or warning.
 - Gradient boosting (scikit-learn), one model for 48 hours and one for 5 days. All settings are fixed before the run except the number of trees, chosen by fitting 1980-2009 and checking 2010-2015.
 - The baseline probability for a training day leaves that day's own year out.
 - Judged once on 2016-2022 by the pass rule above. 2023-2025 are not downloaded.
+
+## Final check, written before the 2023-2025 data is downloaded
+- Model: model1.joblib as it is, no retraining or changes.
+- Days: every day from 2023-01-01 to 2025-12-31. Baseline: the same 1980-2015 one.
+- Weather: ERA5 from Google's 0.25 degree copy, averaged to the 1.5 degree grid (src/get_new.py checks it matches on 2022 days).
+- Passes by the same rule as above, at both 48 hours and 5 days. Run once.

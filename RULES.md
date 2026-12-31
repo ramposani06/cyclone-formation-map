@@ -21,3 +21,9 @@ Research only, on past storms. Not an official forecast or warning.
 - Days: every day from 2023-01-01 to 2025-12-31. Baseline: the same 1980-2015 one.
 - Weather: ERA5 from Google's 0.25 degree copy, averaged to the 1.5 degree grid (src/get_new.py checks it matches on 2022 days).
 - Passes by the same rule as above, at both 48 hours and 5 days. Run once.
+
+## Live weather check, written before the download
+- Live source: ECMWF IFS ensemble control at lead 0 (dynamical.org, from April 2024), averaged to the same grid with the same formulas (src/get_live.py).
+- Test: model1.joblib, unchanged, on 2024-04-01 to 2025-12-31 with these inputs instead of ERA5.
+- The live map is built only if the model still beats the baseline at both 48 hours and 5 days (95% range excluding zero, whole months resampled). The ERA5 result on the same days is shown beside it.
+- If it does not, any correction is fitted on 2024 only and judged on 2025.

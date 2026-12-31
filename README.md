@@ -37,7 +37,7 @@ A GitHub job runs the live map once a day and saves the result in [forecasts/](f
 Correcting the chances (isotonic regression learned on 1980-2015) did **not** pass its rule: on 2016-2025 the Brier gain was too small to be sure ([results/calibration.txt](results/calibration.txt)). The live map still shows the raw chances.
 
 ## Blend with a neural network (passed)
-Half model 1 and half a small neural network beats model 1 on 2016-2022 ([results/wide_blend.txt](results/wide_blend.txt)) and on 2023-2025 ([results/blend.txt](results/blend.txt)). The network is `blend_net.joblib`. It is not yet in the live map. A wider-area, longer-memory test did not pass.
+Half model 1 and half a small neural network beats model 1 on 2016-2022 ([results/wide_blend.txt](results/wide_blend.txt)) and on 2023-2025 ([results/blend.txt](results/blend.txt)). The network is `blend_net.joblib`. The daily forecasts include it since 2026-12-31, saved beside model 1 (`blend_DATE.csv`, `map_blend_DATE.png`). A wider-area, longer-memory test did not pass.
 
 ## Data
 - Storm records: NOAA IBTrACS (`data/storms_1980_2022.csv.gz`).

@@ -23,6 +23,12 @@ for h in (48, 120):
 train = year <= 2015
 out["normals"] = np.stack([np.stack([W[:, :, names.index(v)][(month == m) & train].mean(axis=0) for v in
                   ("sst_mean", "mslp_mean", "shear_mean", "vort850_mean", "q600_mean")]) for m in range(1, 13)]).astype("float32")
+# the blend's neural network, saved as plain numbers
+B = joblib.load(f"{ROOT}/blend_net.joblib")
+for h in (48, 120):
+    out[f"mean{h}"], out[f"std{h}"] = B[h]["mean"], B[h]["std"]
+    for k, (a, b) in enumerate(zip(B[h]["net"].coefs_, B[h]["net"].intercepts_)):
+        out[f"w{k}_{h}"], out[f"b{k}_{h}"] = a, b
 # offset guard: the lowest and highest map-average of each value on any training day of that month, widened by that whole range
 # (half the range stopped real, unusually warm days in January 2024)
 daily = np.nanmean(W, axis=1)                              # days, 12 values

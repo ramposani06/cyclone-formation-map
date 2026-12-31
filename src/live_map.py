@@ -2,7 +2,7 @@
   !pip install -q "dynamical-catalog>=1.0.0" "zarr>=3.2" "icechunk>=2.0" "gribberish>=1.7" gcsfs xarray
   !wget -q -O live_map.py https://raw.githubusercontent.com/ramposani06/cyclone-formation-map/main/src/live_map.py
   !python -u live_map.py                  (newest forecast; add --date 2025-09-01 for a past day)
-Saves forecast_DATE.csv and map_DATE.png. A saved forecast is never overwritten, so it can be scored later."""
+Saves forecast_DATE.csv and map_DATE.png (model 1), blend_DATE.csv and map_blend_DATE.png (blend). A saved forecast is never overwritten, so it can be scored later."""
 import io, os, sys, time, argparse, urllib.request, warnings
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
@@ -67,6 +67,12 @@ def predict(X, h):
         raw += value[start + node]
     return 1/(1 + np.exp(-raw))
 
+def predict_net(X, h):
+    """The blend's neural network (two hidden layers), run directly."""
+    a = np.nan_to_num((X - S[f"mean{h}"]) / S[f"std{h}"]).astype("float32")
+    for k in (0, 1): a = np.maximum(a @ S[f"w{k}_{h}"] + S[f"b{k}_{h}"], 0)
+    return 1/(1 + np.exp(-(a @ S[f"w2_{h}"] + S[f"b2_{h}"])[:, 0].astype("float64")))
+
 def check_weather(day, w):
     """Stop if anything is missing. Sea temperature is allowed to be blank only over land."""
     for k, v in enumerate(names):
@@ -109,23 +115,28 @@ for d, w in zip(need, ws): check_weather(d, w)
 result = pd.DataFrame({"lat": -40 + STEP*J + STEP/2, "lon": -180 + STEP*I + STEP/2})
 for h in (48, 120):
     usual = S[f"usual{h}"][doy_of(day)]
-    result[f"chance_{h}h"] = predict(table(day, *ws, usual), h)
+    X = table(day, *ws, usual)
+    result[f"chance_{h}h"] = predict(X, h)
     result[f"usual_{h}h"] = usual
+    result[f"blend_{h}h"] = 0.5*result[f"chance_{h}h"] + 0.5*predict_net(X, h)
 made = pd.Timestamp.now("UTC")
 result["weather_date_00utc"] = str(day.date()); result["made_utc"] = made.strftime("%Y-%m-%d %H:%M")
-path = f"forecast_{day.date()}.csv"
-if os.path.exists(path):
-    print(f"{path} already exists and is kept unchanged.")
-else:
-    result.to_csv(path, index=False, float_format="%.5f"); print("saved", path)
+both = [c for c in result.columns if not c.startswith("blend")]
+blend = ["lat", "lon", "blend_48h", "blend_120h", "weather_date_00utc", "made_utc"]
+for path, columns in ((f"forecast_{day.date()}.csv", both), (f"blend_{day.date()}.csv", blend)):
+    if os.path.exists(path):
+        print(f"{path} already exists and is kept unchanged.")
+    else:
+        result[columns].to_csv(path, index=False, float_format="%.5f"); print("saved", path)
 age = (made.tz_localize(None) - day).total_seconds()/3600
 if age > 48: print(f"NOTE: this weather is {age/24:.0f} days old, so this is not a live forecast.")
 
 where = lambda r: f"{abs(r.lat):.1f}{'N' if r.lat > 0 else 'S'} {abs(r.lon):.1f}{'E' if r.lon > 0 else 'W'}"
 for h, label in ((48, "48 hours"), (120, "5 days")):
     print(f"\nHighest chances, {label} from {day.date()} 00 UTC:")
-    for r in result.nlargest(8, f"chance_{h}h").itertuples():
-        print(f"  {where(r):14s} {getattr(r, f'chance_{h}h'):5.0%}   (usual {getattr(r, f'usual_{h}h'):.1%})")
+    print("  square          model  blend")
+    for r in result.nlargest(8, f"blend_{h}h").itertuples():
+        print(f"  {where(r):14s} {getattr(r, f'chance_{h}h'):5.0%}  {getattr(r, f'blend_{h}h'):5.0%}   (usual {getattr(r, f'usual_{h}h'):.1%})")
 
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -134,20 +145,21 @@ from matplotlib.patches import Rectangle
 edges = [0.01, 0.02, 0.05, 0.10, 0.20, 0.40, 1.0]
 colors = ["#fde3c8", "#fbc58c", "#f59f52", "#e2721f", "#b4500f", "#7a3208"]
 cmap, norm = ListedColormap(colors), BoundaryNorm(edges, len(colors))
-fig, axes = plt.subplots(2, 1, figsize=(12, 7.4), constrained_layout=True)
-for ax, (h, label) in zip(axes, ((48, "48 hours"), (120, "5 days"))):
-    if land is not None:
-        la, lo, mask = land
-        lo = ((lo + 180) % 360) - 180
-        ox, oy = np.argsort(lo), np.argsort(la)
-        ax.contourf(lo[ox], la[oy], mask[oy][:, ox].astype(float), levels=[0.5, 1.5], colors=["#d9d9d6"])
-    for r in result.itertuples():
-        p = getattr(r, f"chance_{h}h")
-        if p >= edges[0]:
-            ax.add_patch(Rectangle((r.lon - 2.5, r.lat - 2.5), 5, 5, color=cmap(norm(p)), alpha=0.9, lw=0))
-    ax.set_xlim(-180, 180); ax.set_ylim(-40, 40); ax.set_aspect("equal")
-    ax.set_title(f"Chance a new cyclone forms within {label} of {day.date()} 00 UTC", loc="left")
-bar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=axes, shrink=0.7, spacing="uniform", ticks=edges)
-bar.ax.set_yticklabels([f"{e:.0%}" for e in edges])
-fig.suptitle("Research only, not a warning. High values have tended to be too high.", fontsize=10)
-fig.savefig(f"map_{day.date()}.png", dpi=130); print(f"\nsaved map_{day.date()}.png")
+for column, name, title in (("chance", "map", "model 1"), ("blend", "map_blend", "blend")):
+    fig, axes = plt.subplots(2, 1, figsize=(12, 7.4), constrained_layout=True)
+    for ax, (h, label) in zip(axes, ((48, "48 hours"), (120, "5 days"))):
+        if land is not None:
+            la, lo, mask = land
+            lo = ((lo + 180) % 360) - 180
+            ox, oy = np.argsort(lo), np.argsort(la)
+            ax.contourf(lo[ox], la[oy], mask[oy][:, ox].astype(float), levels=[0.5, 1.5], colors=["#d9d9d6"])
+        for r in result.itertuples():
+            p = getattr(r, f"{column}_{h}h")
+            if p >= edges[0]:
+                ax.add_patch(Rectangle((r.lon - 2.5, r.lat - 2.5), 5, 5, color=cmap(norm(p)), alpha=0.9, lw=0))
+        ax.set_xlim(-180, 180); ax.set_ylim(-40, 40); ax.set_aspect("equal")
+        ax.set_title(f"Chance a new cyclone forms within {label} of {day.date()} 00 UTC ({title})", loc="left")
+    bar = fig.colorbar(plt.cm.ScalarMappable(norm=norm, cmap=cmap), ax=axes, shrink=0.7, spacing="uniform", ticks=edges)
+    bar.ax.set_yticklabels([f"{e:.0%}" for e in edges])
+    fig.suptitle("Research only, not a warning." + (" High values have tended to be too high." if column == "chance" else ""), fontsize=10)
+    fig.savefig(f"{name}_{day.date()}.png", dpi=130); print(f"\nsaved {name}_{day.date()}.png"); plt.close(fig)

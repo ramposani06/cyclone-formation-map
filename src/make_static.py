@@ -23,5 +23,10 @@ for h in (48, 120):
 train = year <= 2015
 out["normals"] = np.stack([np.stack([W[:, :, names.index(v)][(month == m) & train].mean(axis=0) for v in
                   ("sst_mean", "mslp_mean", "shear_mean", "vort850_mean", "q600_mean")]) for m in range(1, 13)]).astype("float32")
+# offset guard: the lowest and highest map-average of each value on any training day of that month, widened by that whole range
+# (half the range stopped real, unusually warm days in January 2024)
+daily = np.nanmean(W, axis=1)                              # days, 12 values
+lo = np.stack([daily[(month == m) & train].min(axis=0) for m in range(1, 13)]); hi = np.stack([daily[(month == m) & train].max(axis=0) for m in range(1, 13)])
+out["guard_low"] = (lo - (hi - lo)).astype("float32"); out["guard_high"] = (hi + (hi - lo)).astype("float32")
 np.savez_compressed(f"{ROOT}/data/live_static.npz", **out)
 print("saved", os.path.getsize(f"{ROOT}/data/live_static.npz")/1e6, "MB")

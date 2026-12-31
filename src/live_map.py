@@ -73,6 +73,10 @@ def check_weather(day, w):
         share = np.isnan(w[:, k]).mean()
         if share > (0.10 if v.startswith("sst") else 0.0):
             raise SystemExit(f"STOP: {v} is missing in {share:.0%} of squares on {day.date()}. No forecast made.")
+    mean = np.nanmean(w.astype("float32"), axis=0)         # offset guard: catches a changed unit or a large shift, not a small one
+    for k, v in enumerate(names):
+        if not S["guard_low"][day.month - 1, k] <= mean[k] <= S["guard_high"][day.month - 1, k]:
+            raise SystemExit(f"STOP: the map average of {v} on {day.date()} is {mean[k]:.3f}, far outside past values. No forecast made.")
 
 def live_weather():
     import dynamical_catalog

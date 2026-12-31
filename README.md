@@ -25,6 +25,11 @@ Estimates the chance that a new tropical cyclone forms in each 5 x 5 degree ocea
 - Limits: not yet tested on real-time daily forecasts. The highest chances (above 20%) are a bit too high. The 2023-2025 storm records are partly provisional.
 - **Live map script** (`src/live_map.py`, research only): makes a forecast table and map from the newest ECMWF weather, stops if a value is missing, and keeps each day's forecast for later scoring. It matches the tested model on past dates; its download part has only been practice-run.
 
+## What the forecast means
+- A "formation" is the first time a storm reached tropical storm strength (34 kt) in NOAA IBTrACS. This can be later than the storm's true birth.
+- It is a current-condition forecast: it uses the weather at 00 UTC (and 1 and 3 days before), not forecasts of future weather.
+- The live map stops if a value is missing, or if a map average is far outside past values. This guard does not catch small shifts.
+
 ## Data
 - Storm records: NOAA IBTrACS (`data/storms_1980_2022.csv.gz`).
 - Weather: ERA5 from WeatherBench 2 at 1.5 degrees.

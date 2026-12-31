@@ -1,0 +1,20 @@
+Ocean by ocean, 2016-2025, ERA5 weather. Exploratory, no rule. 2016-2022 was used to choose the blend. South Atlantic had no formations, so its percentages mean nothing.
+36 weather inputs built
+
+48 hours
+Atlantic               vs usual: model +2.5%, blend +3.6% | blend-model range -0.0000163 to -0.0000051 | flagged usual/model/blend [22, 75, 83] of 183 | squares 104
+East/Central Pacific   vs usual: model +4.8%, blend +6.5% | blend-model range -0.0000201 to -0.0000091 | flagged usual/model/blend [143, 155, 160] of 180 | squares 114
+West Pacific           vs usual: model +4.2%, blend +5.7% | blend-model range -0.0000250 to -0.0000113 | flagged usual/model/blend [140, 180, 180] of 254 | squares 116
+North Indian           vs usual: model +4.5%, blend +7.1% | blend-model range -0.0000259 to -0.0000089 | flagged usual/model/blend [25, 44, 49] of 58 | squares 49
+South Indian           vs usual: model +6.4%, blend +7.8% | blend-model range -0.0000122 to -0.0000040 | flagged usual/model/blend [87, 135, 138] of 158 | squares 147
+South Pacific          vs usual: model +4.8%, blend +6.3% | blend-model range -0.0000088 to -0.0000022 | flagged usual/model/blend [32, 82, 82] of 91 | squares 139
+South Atlantic         vs usual: model -811.4%, blend -3832.6% | blend-model range +0.0000001 to +0.0000005 | flagged usual/model/blend [0, 0, 0] of 0 | squares 13
+
+5 days
+Atlantic               vs usual: model +1.1%, blend +1.5% | blend-model range -0.0000132 to -0.0000037 | flagged usual/model/blend [22, 42, 41] of 183 | squares 104
+East/Central Pacific   vs usual: model +3.1%, blend +3.8% | blend-model range -0.0000212 to -0.0000095 | flagged usual/model/blend [144, 144, 142] of 180 | squares 114
+West Pacific           vs usual: model +2.5%, blend +3.1% | blend-model range -0.0000257 to -0.0000101 | flagged usual/model/blend [141, 120, 120] of 254 | squares 116
+North Indian           vs usual: model +3.6%, blend +4.8% | blend-model range -0.0000296 to -0.0000104 | flagged usual/model/blend [25, 32, 32] of 58 | squares 49
+South Indian           vs usual: model +4.2%, blend +5.0% | blend-model range -0.0000174 to -0.0000055 | flagged usual/model/blend [91, 109, 110] of 158 | squares 147
+South Pacific          vs usual: model +4.1%, blend +4.5% | blend-model range -0.0000086 to +0.0000001 | flagged usual/model/blend [33, 53, 57] of 91 | squares 139
+South Atlantic         vs usual: model -716.5%, blend -732.7% | blend-model range -0.0000001 to +0.0000001 | flagged usual/model/blend [0, 0, 0] of 0 | squares 13

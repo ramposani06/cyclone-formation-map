@@ -48,3 +48,8 @@ Research only, on past storms. Not an official forecast or warning.
 - Wider area and longer memory: for vort850_mean, q600_mean, div200_mean, mslp_mean and shear_mean, the difference from the 1980-2015 monthly normal, averaged over a 35 x 15 degree area and over the last 5 and the last 20 days (10 inputs added to model 1; same way of choosing trees).
 - Blend: half model 1's chance and half the chance from a neural network (64 and 32 units, alpha 0.001, batch 2048, 30 passes) on model 1's inputs, same training rows.
 - Both train on 1980-2015 and are compared with model 1 on 2016-2022. Because two ideas are tried, each needs a lower Brier score at both 48 hours and 5 days with a 97.5% range excluding zero, whole months resampled. 2023-2025 are not scored.
+
+## Blend confirmation, written before it is run
+- The same blend (same settings, random seed 0) on 2023-2025 with ERA5, and on 2025-01-15 to 2025-12-31 with live-type weather. These years were seen with model 1, but the blend was not chosen on them.
+- Pass: lower Brier score than model 1 at both 48 hours and 5 days on 2023-2025, 95% range excluding zero. Live-type weather and two other random seeds are shown with no rule.
+- If it passes, the live map may show the blend beside model 1. model1.joblib is not changed.

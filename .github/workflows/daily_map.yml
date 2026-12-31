@@ -32,3 +32,12 @@ jobs:
           git commit -m "Forecast $(date -u +%F)"
           git pull --rebase
           git push
+      - name: Score old forecasts
+        run: |
+          python -u src/score.py
+          git add forecasts/SCORES.md
+          if [ -f forecasts/scores.csv ]; then git add forecasts/scores.csv; fi
+          git diff --cached --quiet && echo "Scores unchanged." && exit 0
+          git commit -m "Scores $(date -u +%F)"
+          git pull --rebase
+          git push

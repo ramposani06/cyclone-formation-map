@@ -31,7 +31,7 @@ Estimates the chance that a new tropical cyclone forms in each 5 x 5 degree ocea
 - The live map stops if a value is missing, or if a map average is far outside past values. This guard does not catch small shifts.
 
 ## Daily forecasts
-A GitHub job runs the live map once a day and saves the result in [forecasts/](forecasts/). Research only, not a warning. They have not been scored yet.
+A GitHub job runs the live map once a day and saves the result in [forecasts/](forecasts/). Research only, not a warning. The job also scores them a week after each window ends: [forecasts/SCORES.md](forecasts/SCORES.md).
 
 ## Calibration test
 Correcting the chances (isotonic regression learned on 1980-2015) did **not** pass its rule: on 2016-2025 the Brier gain was too small to be sure ([results/calibration.txt](results/calibration.txt)). The live map still shows the raw chances.

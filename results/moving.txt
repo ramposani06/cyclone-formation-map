@@ -1,0 +1,8 @@
+Model 2 (moving weather) against model 1 on 2016-2022. Brier: lower is better. Range: model 2 minus model 1, 95%, whole months resampled.
+48 hours: model 1 0.000716, model 2 0.000715, difference -0.0000009 (-0.0000024 to +0.0000004)
+   0-24 h before: storms flagged, model 1 607 of 657, model 2 607 of 657
+   24-48 h before: storms flagged, model 1 482 of 657, model 2 484 of 657
+5 days: model 1 0.001798, model 2 0.001799, difference +0.0000014 (-0.0000013 to +0.0000040)
+   4-5 days before: storms flagged, model 1 356 of 657, model 2 354 of 657
+
+Rule (both 48 hours and 5 days): NOT passed

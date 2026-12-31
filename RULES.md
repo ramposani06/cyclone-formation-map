@@ -43,3 +43,8 @@ Research only, on past storms. Not an official forecast or warning.
 ## New-measurements test (model 3), written before the download
 - Added inputs: 700 hPa spin (mean, max), 850 hPa convergence (mean, max), total water vapour, 500 hPa height (src/get_more.py). Everything else as in model 1. Train 1980-2015.
 - Pass: on 2016-2022 the Brier score is lower than model 1's at both 48 hours and 5 days, 95% range excluding zero, whole months resampled. These years have been used before. 2023-2025 are downloaded only if it passes.
+
+## Wider-area test and blend test, written before training
+- Wider area and longer memory: for vort850_mean, q600_mean, div200_mean, mslp_mean and shear_mean, the difference from the 1980-2015 monthly normal, averaged over a 35 x 15 degree area and over the last 5 and the last 20 days (10 inputs added to model 1; same way of choosing trees).
+- Blend: half model 1's chance and half the chance from a neural network (64 and 32 units, alpha 0.001, batch 2048, 30 passes) on model 1's inputs, same training rows.
+- Both train on 1980-2015 and are compared with model 1 on 2016-2022. Because two ideas are tried, each needs a lower Brier score at both 48 hours and 5 days with a 97.5% range excluding zero, whole months resampled. 2023-2025 are not scored.

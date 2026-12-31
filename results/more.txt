@@ -1,0 +1,8 @@
+Model 3 (new measurements) against model 1 on 2016-2022. Brier: lower is better. Range: model 3 minus model 1, 95%, whole months resampled.
+48 hours: model 1 0.000716, model 3 0.000715, difference -0.0000011 (-0.0000036 to +0.0000014)
+   0-24 h before: storms flagged, model 1 607 of 657, model 3 613 of 657
+   24-48 h before: storms flagged, model 1 482 of 657, model 3 484 of 657
+5 days: model 1 0.001798, model 3 0.001795, difference -0.0000025 (-0.0000047 to -0.0000001)
+   4-5 days before: storms flagged, model 1 356 of 657, model 3 362 of 657
+
+Rule (both 48 hours and 5 days): NOT passed

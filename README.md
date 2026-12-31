@@ -23,7 +23,7 @@ Estimates the chance that a new tropical cyclone forms in each 5 x 5 degree ocea
 
 - **Live weather check (ECMWF, April 2024 to December 2025): passed.** [results/live.txt](results/live.txt) Better than usual places by 3.4% at 48 hours (ERA5 inputs: 4.0%) and 1.0% at 5 days (ERA5: 2.2%). The live archive had no 600 hPa humidity before 2025-01-15; from that date live and ERA5 scores are about equal (split added after seeing the result).
 - Limits: not yet tested on real-time daily forecasts. The highest chances (above 20%) are a bit too high. The 2023-2025 storm records are partly provisional.
-- Next: a live map that stops if any input is missing, and saves each day's forecast to score later (research only).
+- **Live map script** (`src/live_map.py`, research only): makes a forecast table and map from the newest ECMWF weather, stops if a value is missing, and keeps each day's forecast for later scoring. It matches the tested model on past dates; its download part has only been practice-run.
 
 ## Data
 - Storm records: NOAA IBTrACS (`data/storms_1980_2022.csv.gz`).

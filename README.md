@@ -14,8 +14,15 @@ Estimates the chance that a new tropical cyclone forms in each 5 x 5 degree ocea
 | Brier score (lower is better) | 0.000750 | 0.000716 | 0.001853 | 0.001798 |
 | Formations inside the top 5% of square-days | 51% | 87% | 52% | 73% |
 
-- Limits: tested on reanalysis weather, not on live data. The highest chances (above 20%) are a bit too high. 2023-2025 are still unused.
-- Next: the final check on 2023-2025, which needs a new weather download (the current archive ends in January 2023).
+- **Final check on 2023-2025 (unused until then, run once): passed.** [results/final.txt](results/final.txt)
+
+| 2023-2025 | 48 h usual places | 48 h model | 5 days usual places | 5 days model |
+|---|---|---|---|---|
+| Brier score (lower is better) | 0.000713 | 0.000683 | 0.001764 | 0.001720 |
+| Formations inside the top 5% of square-days | 55% | 85% | 55% | 73% |
+
+- Limits: tested on reanalysis weather, not on live data. The highest chances (above 20%) are a bit too high. The 2023-2025 storm records are partly provisional.
+- Next: try it with live weather (research only).
 
 ## Data
 - Storm records: NOAA IBTrACS (`data/storms_1980_2022.csv.gz`).

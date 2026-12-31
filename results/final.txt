@@ -1,0 +1,29 @@
+Final check of model 1. Brier: lower is better. Range: model minus baseline, 95%, whole months resampled.
+
+2016-2022 (repeat, to check the code)
+48 hours: Brier baseline 0.000750, model 0.000716 (+4.6% better), difference -0.000034 (-0.000041 to -0.000028)
+   baseline AUC 0.915 | formations inside the highest 1% / 5% / 10% of square-days: 22% / 51% / 74%
+   model    AUC 0.969 | formations inside the highest 1% / 5% / 10% of square-days: 61% / 87% / 93%
+   model says -> really happened: 0.02% -> 0.01% (1604327); 0.28% -> 0.34% (119529); 2.03% -> 3.00% (12933); 9.53% -> 9.67% (3288); 27.20% -> 22.22% (387)
+5 days: Brier baseline 0.001853, model 0.001798 (+3.0% better), difference -0.000055 (-0.000067 to -0.000043)
+   baseline AUC 0.916 | formations inside the highest 1% / 5% / 10% of square-days: 22% / 52% / 73%
+   model    AUC 0.956 | formations inside the highest 1% / 5% / 10% of square-days: 39% / 73% / 86%
+   model says -> really happened: 0.01% -> 0.01% (1427487); 0.34% -> 0.35% (241406); 2.08% -> 2.10% (60874); 8.65% -> 8.05% (9843); 27.38% -> 22.25% (854)
+
+2023-2025 FINAL CHECK
+48 hours: Brier baseline 0.000713, model 0.000683 (+4.1% better), difference -0.000030 (-0.000039 to -0.000020)
+   baseline AUC 0.908 | formations inside the highest 1% / 5% / 10% of square-days: 19% / 55% / 74%
+   model    AUC 0.968 | formations inside the highest 1% / 5% / 10% of square-days: 61% / 85% / 93%
+   model says -> really happened: 0.02% -> 0.01% (688676); 0.28% -> 0.32% (51715); 2.04% -> 2.96% (5502); 9.30% -> 8.30% (1434); 25.89% -> 23.45% (145)
+   2023: baseline 0.000615, model 0.000590
+   2024: baseline 0.000693, model 0.000657
+   2025: baseline 0.000831, model 0.000803
+5 days: Brier baseline 0.001764, model 0.001720 (+2.5% better), difference -0.000044 (-0.000061 to -0.000027)
+   baseline AUC 0.909 | formations inside the highest 1% / 5% / 10% of square-days: 20% / 55% / 75%
+   model    AUC 0.954 | formations inside the highest 1% / 5% / 10% of square-days: 38% / 73% / 88%
+   model says -> really happened: 0.01% -> 0.01% (610025); 0.34% -> 0.31% (105398); 2.08% -> 2.02% (27412); 8.62% -> 7.21% (4302); 27.22% -> 20.90% (335)
+   2023: baseline 0.001513, model 0.001477
+   2024: baseline 0.001717, model 0.001667
+   2025: baseline 0.002062, model 0.002015
+
+Rule (2023-2025, both 48 hours and 5 days): PASSED

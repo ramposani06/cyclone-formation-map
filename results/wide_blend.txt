@@ -1,0 +1,17 @@
+Two tests against model 1 on 2016-2022. Brier: lower is better. Range: new minus model 1, 97.5%, whole months resampled.
+
+Wider area and longer memory
+48 hours: model 1 0.000716, new 0.000716, difference +0.0000000 (-0.0000013 to +0.0000013)
+   0-24 h before: storms flagged, model 1 607 of 657, new 608 of 657
+   24-48 h before: storms flagged, model 1 482 of 657, new 489 of 657
+5 days: model 1 0.001798, new 0.001799, difference +0.0000015 (-0.0000016 to +0.0000047)
+   4-5 days before: storms flagged, model 1 356 of 657, new 358 of 657
+Rule: NOT passed
+
+Blend with a neural network
+48 hours: model 1 0.000716, new 0.000704, difference -0.0000113 (-0.0000138 to -0.0000088)
+   0-24 h before: storms flagged, model 1 607 of 657, new 617 of 657
+   24-48 h before: storms flagged, model 1 482 of 657, new 502 of 657
+5 days: model 1 0.001798, new 0.001787, difference -0.0000109 (-0.0000142 to -0.0000076)
+   4-5 days before: storms flagged, model 1 356 of 657, new 356 of 657
+Rule: PASSED

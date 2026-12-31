@@ -8,3 +8,10 @@ Research only, on past storms. Not an official forecast or warning.
 - Train on 1980-2015. Develop on 2016-2022. 2023-2025 stay unused for the final check.
 - Baseline to beat: how often storms formed in that square at that time of year in 1980-2015.
 - A model passes only if its Brier score (lower is better) beats the baseline at both 48 hours and 5 days, with a 95% range that excludes zero when whole months are resampled.
+
+## Model 1, written before training
+- Inputs per square and day: the ERA5 weather at 00 UTC, its change over 1 and 3 days, neighbouring squares, difference from what is normal there that month, place, date, and the baseline's probability.
+- No storm records as inputs (the best track knows afterwards which weak systems grew).
+- Gradient boosting (scikit-learn), one model for 48 hours and one for 5 days. All settings are fixed before the run except the number of trees, chosen by fitting 1980-2009 and checking 2010-2015.
+- The baseline probability for a training day leaves that day's own year out.
+- Judged once on 2016-2022 by the pass rule above. 2023-2025 are not downloaded.

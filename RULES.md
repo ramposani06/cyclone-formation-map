@@ -33,3 +33,9 @@ Research only, on past storms. Not an official forecast or warning.
 - Method: isotonic regression, one for 48 hours and one for 5 days, learned only from 1980-2015. That period is cut into six blocks of six years; each block is forecast by a copy of model 1 (same settings and number of trees) trained on the other five. model1.joblib is not changed.
 - Pass: on 2016-2025 (ERA5), the corrected chances have a lower Brier score than the raw ones at both 48 hours and 5 days, 95% range excluding zero, whole months resampled. The live-type weather result (2025-01-15 to 2025-12-31) is shown, with no rule.
 - If it passes, the live map shows the corrected chance beside the raw one, and both are saved. The real test is the daily forecasts from 2026-12-31 on.
+
+## Moving-weather test (model 2), written before training
+- Idea: weather systems move, so give each square the weather 1 day ago 5 degrees east and west, and 3 days ago 15 degrees east and west.
+- Added inputs: vort850_max, vort850_mean, mslp_min, q600_mean, div200_mean at those four places (20 inputs). Everything else is as in model 1, including how the number of trees is chosen. Train 1980-2015.
+- Pass: on 2016-2022 the Brier score is lower than model 1's at both 48 hours and 5 days, 95% range excluding zero, whole months resampled. These years have been used before, so a pass would still need the daily forecasts to confirm it.
+- 2023-2025 are not scored in this test. model1.joblib and the live map are not changed.
